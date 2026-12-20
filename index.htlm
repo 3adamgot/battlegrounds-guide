@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSB | Combat Database</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101113;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#171719;border-bottom:1px solid #343438}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e84c4c}
+.subtitle{color:#888;font-size:12px;margin-top:5px;letter-spacing:2px}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#171719}
+button{background:#242428;color:#ddd;border:1px solid #414147;border-radius:8px;padding:11px 15px;font-weight:bold;white-space:nowrap}
+button.active{background:#e84c4c;color:white;border-color:#e84c4c}
+main{max-width:950px;margin:auto;padding:16px}
+h1{font-size:28px;margin:10px 0}
+h2{font-size:19px}
+.muted{color:#888;font-size:13px}
+.hero{padding:22px;border:1px solid #39393e;border-radius:13px;background:linear-gradient(120deg,#292326,#171719);margin-bottom:20px}
+.hero p{color:#aaa;line-height:1.5}
+.search{width:100%;padding:14px;background:#1d1d21;color:white;border:1px solid #414147;border-radius:9px;margin:12px 0 18px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{background:#19191d;border:1px solid #35353a;border-radius:12px;overflow:hidden}
+.art{height:135px;background:linear-gradient(135deg,#38383e,#19191d);display:flex;align-items:center;justify-content:center;font-size:43px;color:#e84c4c;font-weight:900}
+.cardbody{padding:14px}
+.card h3{margin:0 0 6px}
+.tag{font-size:10px;color:#ff8585;letter-spacing:1px}
+.card button{width:100%;margin-top:12px}
+.page{display:none}
+.page.active{display:block}
+.panel{background:#19191d;border:1px solid #35353a;border-radius:12px;padding:17px;margin-bottom:13px}
+.combo{background:#242428;padding:13px;border-radius:8px;margin:9px 0;line-height:1.7}
+.key{display:inline-block;background:#414148;padding:4px 8px;border-radius:5px;color:#fff;font-weight:bold;font-size:12px}
+.warning{border-left:3px solid #e84c4c;padding:10px;background:#251c1d;color:#bbb;font-size:13px}
+footer{text-align:center;padding:25px;color:#666;font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">COMBAT<span>DB</span></div>
+<div class="subtitle">THE STRONGEST BATTLEGROUNDS</div>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('fighters',this)">FIGHTERS</button>
+<button onclick="showPage('combos',this)">COMBOS</button>
+<button onclick="showPage('controls',this)">CONTROLS</button>
+<button onclick="showPage('about',this)">ABOUT</button>
+</nav>
+
+<main>
+
+<section id="fighters" class="page active">
+<div class="hero">
+<div class="tag">COMMUNITY COMBAT DATABASE</div>
+<h1>THE STRONGEST<br>BATTLEGROUNDS</h1>
+<p>База персонажей, комбо, способностей и ультимейтов. Изучай бойцов, запоминай комбинации и совершенствуй свою игру.</p>
+</div>
+
+<h2>Выбери бойца</h2>
+<input class="search" id="search" placeholder="Поиск персонажа..." oninput="filterFighters()">
+
+<div class="grid" id="fighterGrid">
+
+<div class="card" data-name="brutal">
+<div class="art">01</div>
+<div class="cardbody">
+<div class="tag">STANDARD</div>
+<h3>Brutal Demon</h3>
+<p class="muted">Агрессивный ближний бой.</p>
+<button onclick="openFighter('brutal')">Открыть профиль</button>
+</div>
+</div>
+
+<div class="card" data-name="hero">
+<div class="art">02</div>
+<div class="cardbody">
+<div class="tag">STANDARD</div>
+<h3>Hero Hunter</h3>
+<p class="muted">Комбинации и контроль противника.</p>
+<button onclick="openFighter('hero')">Открыть профиль</button>
+</div>
+</div>
+
+<div class="card" data-name="blade">
+<div class="art">03</div>
+<div class="cardbody">
+<div class="tag">STANDARD</div>
+<h3>Blade Master</h3>
+<p class="muted">Ближний бой с использованием клинков.</p>
+<button onclick="openFighter('blade')">Открыть профиль</button>
+</div>
+</div>
+
+<div class="card" data-name="deadly">
+<div class="art">04</div>
+<div class="cardbody">
+<div class="tag">STANDARD</div>
+<h3>Deadly Ninja</h3>
+<p class="muted">Быстрые атаки и мобильность.</p>
+<button onclick="openFighter('deadly')">Открыть профиль</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="combos" class="page">
+<div class="panel">
+<h2>COMBO LAB</h2>
+<p class="muted">Здесь будут собраны проверенные комбинации для каждого бойца.</p>
+<div class="warning">Комбинации пока не заполнены. Не будем выдавать выдуманные последовательности за рабочие ваншот-комбо.</div>
+</div>
+</section>
+
+<section id="controls" class="page">
+<div class="panel">
+<h2>Управление PlayStation</h2>
+<div class="combo"><span class="key">□</span> Основная атака (M1)</div>
+<div class="combo"><span class="key">L1</span> Первый навык</div>
+<div class="combo"><span class="key">R1</span> Второй навык</div>
+<div class="combo"><span class="key">L2</span> Третий навык</div>
+<div class="combo"><span class="key">R2</span> Четвёртый навык</div>
+<div class="combo"><span class="key">△</span> Дополнительное действие</div>
+<p class="muted">Примечание: раскладка зависит от настроек управления и режима игры. Перед публикацией сверим её с актуальной версией TSB.</p>
+</div>
+</section>
+
+<section id="about" class="page">
+<div class="panel">
+<h2>О проекте</h2>
+<p>COMBAT DB — фанатская база знаний по Roblox battlegrounds-играм.</p>
+<p class="muted">Проект находится в разработке. Данные о комбо будут добавляться после проверки.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<button onclick="showPage('fighters',document.querySelector('nav button'))">← Назад к бойцам</button>
+<div class="panel" id="profileContent"></div>
+</section>
+
+</main>
+
+<footer>COMBAT DB · FAN-MADE PROJECT · 2026</footer>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+
+function filterFighters(){
+let value=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('#fighterGrid .card').forEach(card=>{
+card.style.display=card.dataset.name.includes(value)?'block':'none';
+});
+}
+
+const fighters={
+brutal:{
+name:'Brutal Demon',
+type:'Ближний бой',
+description:'Агрессивный боец, ориентированный на давление и нанесение урона.',
+skills:['Первый навык: требуется заполнить','Второй навык: требуется заполнить','Третий навык: требуется заполнить','Четвёртый навык: требуется заполнить'],
+ultimate:'Разбор ультимейта будет добавлен после проверки актуальной версии игры.'
+},
+hero:{
+name:'Hero Hunter',
+type:'Комбо и контроль',
+description:'Боец с акцентом на серии атак и контроль противника.',
+skills:['Первый навык: требуется заполнить','Второй навык: требуется заполнить','Третий навык: требуется заполнить','Четвёртый навык: требуется заполнить'],
+ultimate:'Разбор ультимейта будет добавлен после проверки актуальной версии игры.'
+},
+blade:{
+name:'Blade Master',
+type:'Ближний бой',
+description:'Боец, использующий клинки и последовательные атаки.',
+skills:['Первый навык: требуется заполнить','Второй навык: требуется заполнить','Третий навык: требуется заполнить','Четвёртый навык: требуется заполнить'],
+ultimate:'Разбор ультимейта будет добавлен после проверки актуальной версии игры.'
+},
+deadly:{
+name:'Deadly Ninja',
+type:'Мобильность',
+description:'Быстрый стиль боя с упором на перемещение и атаки.',
+skills:['Первый навык: требуется заполнить','Второй навык: требуется заполнить','Третий навык: требуется заполнить','Четвёртый навык: требуется заполнить'],
+ultimate:'Разбор ультимейта будет добавлен после проверки актуальной версии игры.'
+}
+};
+
+function openFighter(id){
+let f=fighters[id];
+document.getElementById('profileContent').innerHTML=`
+<div class="tag">FIGHTER PROFILE</div>
+<h1>${f.name}</h1>
+<p class="muted">${f.type}</p>
+<p>${f.description}</p>
+<h2>Способности</h2>
+${f.skills.map(s=>`<div class="combo">${s}</div>`).join('')}
+<h2>ULTIMATE</h2>
+<div class="combo">${f.ultimate}</div>
+<div class="warning">Комбо и урон будут добавлены после проверки. Пустые данные не выдаются за реальные.</div>
+`;
+showPage('profile',null);
+}
+</script>
+
+</body>
+</html>
